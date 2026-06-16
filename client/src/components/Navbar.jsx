@@ -1,5 +1,6 @@
 import {
   ArrowLeftToLine,
+  ArrowRightToLine,
   Bell,
   Gift,
   PlusCircle,
@@ -8,9 +9,9 @@ import {
 } from "lucide-react";
 import React from "react";
 
-function Navbar() {
+function Navbar({ setSidebar, sidebar }) {
   return (
-    <div className="w-full  bg-white border-b sticky top-0 z-10000">
+    <div className="w-full  bg-white border-b sticky top-0 z-10000 pt-2">
       <div className="flex gap-3">
         <div className=" bg-slate-50 flex-1 border-r p-3 rounded-xs ">
           <div className="w-full relative">
@@ -18,7 +19,19 @@ function Navbar() {
               <Zap size={30} /> Finance Tracker
             </div>
             <div className="absolute right-2 inset-y-0">
-              <ArrowLeftToLine size={18} className="translate-y-1" />
+              {!sidebar ? (
+                <ArrowLeftToLine
+                  size={18}
+                  className="translate-y-1 sm:hidden lg:block"
+                  onClick={() => setSidebar(!sidebar)}
+                />
+              ) : (
+                <ArrowRightToLine
+                  size={18}
+                  className="translate-y-1 sm:hidden lg:block"
+                  onClick={() => setSidebar(!sidebar)}
+                />
+              )}
             </div>
           </div>
         </div>
@@ -43,7 +56,21 @@ function Navbar() {
             </div>
           </div>
         </div>
-        <div className="bg-amber-200 flex-1">The one</div>
+        <div className=" flex-1  border-l">
+          <div className="flex gap-1 items-center h-full ml-4">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-400 text-sm font-semibold text-white uppercase tracking-wider">
+              TJ
+            </div>
+            <div className="ml-2 flex flex-col items-center">
+              <h3 className="font-bold text-sm text-slate-700 tracking-tight">
+                Name
+              </h3>
+              <p className="font-medium text-[12px] tracking-wide text-slate-400">
+                Admin
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

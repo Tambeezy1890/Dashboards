@@ -38,7 +38,7 @@ function Analytics() {
     },
   ];
   return (
-    <div className="max-w-full overflow-hidden ">
+    <div className="max-w-full  ">
       <DashboardHeader />
       <div className="flex gap-6 overflow-x-auto mt-8 p- scrollbar-none">
         {summaries.map((summary) => (
@@ -53,12 +53,12 @@ function Analytics() {
           </div>
         ))}
       </div>
-      <div className="flex mt-4 gap-2">
+      <div className="flex mt-4 gap-2 md:flex-col lg:flex-row">
         <div className="flex-2 bg-slate-200/50 rounded-lg ">
           <SalesOverview />
           <Charts show="line" className="" />
         </div>
-        <div className="flex-1 bg-slate-100/50 rounded-2xl p-4 border border-slate-200 ">
+        <div className="flex-1 bg-slate-100/50 rounded-2xl p-4 border border-slate-200 lg:mt-0 md:mt-4">
           <TotalSubscribers />
           <div className="mt-4">
             <Charts />

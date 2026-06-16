@@ -1,86 +1,99 @@
 import {
   ArrowUpDown,
+  Bot,
+  ChartNoAxesCombined,
   CreditCard,
+  FileText,
   LayoutDashboard,
+  MessageCircleQuestion,
   MessageSquareDot,
+  Settings,
+  Shield,
+  ShoppingBag,
   User,
   Users,
 } from "lucide-react";
 import React from "react";
 import IconCards from "./IconCards";
 
-function Sidebar() {
+function Sidebar({ sidebar }) {
   const links = [
     {
       section: "general",
       name: "dashboard",
-      icon: <LayoutDashboard />,
+      icon: <LayoutDashboard size={18} />,
       value: "Dashboard",
     },
     {
       section: "general",
       name: "customers",
-      icon: <Users />,
+      icon: <Users size={18} />,
       value: "Customers",
     },
     {
       section: "general",
       name: "payments",
-      icon: <CreditCard />,
+      icon: <CreditCard size={18} />,
       value: "Payments",
     },
     {
       section: "general",
       name: "message",
-      icon: <MessageSquareDot />,
+      icon: <MessageSquareDot size={18} />,
       value: "Message",
     },
     {
       section: "tools",
       name: "product",
-      icon: <MessageSquareDot />,
+      icon: <ShoppingBag size={18} />,
       value: "Product",
     },
     {
       section: "tools",
       name: "invoice",
-      icon: <MessageSquareDot />,
+      icon: <FileText size={18} />,
       value: "Invoice",
     },
     {
       section: "tools",
       name: "analytics",
-      icon: <MessageSquareDot />,
+      icon: <ChartNoAxesCombined size={18} />,
       value: "Analytics",
     },
     {
       section: "tools",
       name: "automation",
-      icon: <MessageSquareDot />,
+      icon: <Bot size={18} />,
       value: "Automation",
     },
     {
       section: "support",
       name: "settings",
-      icon: <MessageSquareDot />,
+      icon: <Settings size={18} />,
       value: "Settings",
     },
     {
       section: "support",
       name: "security",
-      icon: <MessageSquareDot />,
+      icon: <Shield size={18} />,
       value: "Security",
     },
     {
       section: "support",
       name: "help",
-      icon: <MessageSquareDot />,
+      icon: <MessageCircleQuestion size={18} />,
       value: "Help",
     },
   ];
+  const mobileLinks = links.filter((link) =>
+    ["dashboard", "customers", "payments", "message"].includes(link.name)
+  );
+
   return (
-    <div className="w-full bg-slate-50 rounded-3xl p-4 min-h-[calc(100vh-62px)] border border-slate-200 relative ">
-      <div className="h-full overflow-y-auto pb-24 space-y-4">
+    <div
+      className={`${sidebar ? "" : "hidden"} fixed  bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 p-3 lg:relative lg:w-full lg:bg-slate-50 lg:rounded-3xl lg:p-4 lg:min-h-[calc(100vh-62px)] lg:border`}
+    >
+      <div className="h-full overflow-y-auto pb-24 space-y-4 hidden lg:block">
         <p className="text-xs font-semibold text-slate-400 mb-3">GENERAL</p>
 
         <div className="flex flex-col gap-2 mb-4 border-b border-slate-400 pb-4">
@@ -119,7 +132,7 @@ function Sidebar() {
         </div>
         <p className="text-xs font-semibold text-slate-400 mb-3">SUPPORT</p>
 
-        <div className="flex flex-col gap-2 pb-20">
+        <div className="flex flex-col gap-2 mb-20">
           {links
             .filter((link) => link.section === "support")
             .map((link, index) => (
@@ -135,17 +148,18 @@ function Sidebar() {
               </button>
             ))}
         </div>
-      </div>
-      <div className="absolute bottom-5 w-full left-0 p-4">
-        <div className="relative">
-          <div className="flex justify-center bg-blue-100/40 rounded-xl p-2">
-            <IconCards name="Team" value="Marketing" icon={<User />} />
-          </div>
-          <div>
-            <ArrowUpDown
-              size={12}
-              className="absolute right-0 top-[50%] -translate-y-1"
-            />
+
+        <div className="absolute bottom-5 w-full left-0 p-4">
+          <div className="relative border border-slate-200 rounded-lg bg-blue-100/40 shadow-md">
+            <div className="flex justify-center  rounded-xl p-3">
+              <IconCards name="Team" value="Marketing" icon={<User />} />
+            </div>
+            <div>
+              <ArrowUpDown
+                size={12}
+                className="absolute right-2 top-[50%] -translate-y-1"
+              />
+            </div>
           </div>
         </div>
       </div>
